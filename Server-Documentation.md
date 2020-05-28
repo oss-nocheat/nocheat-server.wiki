@@ -2,4 +2,49 @@
 flask로 웹서버를 구성합니다. 서버와 클라이언트는 동기화되며 녹음의 경우 항상 정확한 시작시간을 파일과 함께 전달합니다.
 
 # API
-## 
+RESTful하게 구성된 서버입니다.
+
+## events
+### socket `register`
+학생을 서버의 전역 변수에 등록시킵니다.
+
+data['name']: 등록될 학생의 이름입니다.
+
+data['id']: 등록될 학생의 학번입니다.
+
+성공적으로 등록 완료 시 `success` 이벤트를 발생시킵니다.
+
+### socket `exam_join`
+학생을 시험에 등록시킵니다.
+
+data['examId']: 등록될 시험의 고유 id입니다.
+
+성공적으로 등록 완료 시 `success` 이벤트를 발생시킵니다. 실패했을 경우, `fail`이벤트가 발생됩니다.
+
+## REST
+http로 통신하는 RESTful API입니다.
+### `POST /exam`
+시험 세션을 생성합니다.
+
+{instructor: 교사 이름, name: 시험 이름}
+
+성공 시 200 OK를 발생시킵니다.
+
+### `GET /exam`
+시험 세션들의 목록을 가져옵니다.
+
+### `GET /exam/<exam_id>`
+특정 ID를 가지는 시험 세션을 가져옵니다.
+
+exam_id: 시험 세션의 ID
+
+### `GET /exam/<exam_id>/examinees`
+특정 시험의 참여자 목록을 가져옵니다.
+
+{result: 학생들의 목록} 형태로 json을 반환합니다.
+
+### `POST /exam/<exam_id>/join`
+
+시험에 학생을 참여시킵니다.
+
+시험을 찾을 수 없었던 경우 404를 반환합니다.
