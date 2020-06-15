@@ -48,3 +48,13 @@ exam_id: 시험 세션의 ID
 시험에 학생을 참여시킵니다.
 
 시험을 찾을 수 없었던 경우 404를 반환합니다.
+
+## sound_generate.py
+### makeSound(key)
+학생 1명의 출력할 소리를 결정합니다.
+
+input: key-> 해시 암호화에 사용될 키이므로 사용자가 계속 변경하며 지정해주면 됩니다.
+output: result(list)
+result[0]: 1명의 소리를 구성할 주파수의 개수(int)
+result[1]: 위의 소리 개수에 따른 소리크기 비율(합 10)(list)
+result[2]: 각 소리의 주파수(list)
