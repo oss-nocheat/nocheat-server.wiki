@@ -77,10 +77,10 @@ result[2]: 각 소리의 주파수(list)
 output : WAVE_OUTPUT_FILENAME(string)
 WAVE_OUTPUT_FILENAME: 저장된 wav파일의 이름
 
-# is_adjacent.py
-## is_adjacent(soundfilename, makefreq, f, makede)
+## is_adjacent.py
+### is_adjacent(soundfilename, makefreq, f, makede)
 소리파일을 통해 얻은 정보로 주파수와 DB를 계산한 후 soundcheck객체인 f의 메소드 soundanalysis를 부른다.
 
-#soundcheck.py
-## Class Soundcheck
+## soundcheck.py
+### Class Soundcheck
 Soundcheck라는 Class이다. 이 Class의 객체은 soundanalysis()는 소리파일을 통해 들어온 소리를 비교해서 cheating을 한지 안 한지를 비교하는 함수이다.
