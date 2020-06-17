@@ -68,7 +68,7 @@ result[0]: 1명의 소리를 구성할 주파수의 개수(int)
 result[1]: 위의 소리 개수에 따른 소리크기 비율(합 10)(list)
 result[2]: 각 소리의 주파수(list)
 
-##audio_record.py
+## audio_record.py
 ### find_mic_index()
 본인 기기의 장치들의 index를 나열해줍니다. 그 중 마이크 장치의 index를 찾아냅니다.
 
