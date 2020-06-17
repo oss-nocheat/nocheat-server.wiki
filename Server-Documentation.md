@@ -49,12 +49,30 @@ exam_id: 시험 세션의 ID
 
 시험을 찾을 수 없었던 경우 404를 반환합니다.
 
-## sound_generate.py
+## generate_sound.py
 ### makeSound(key)
-학생 1명의 출력할 소리를 결정합니다.
+학생 1명의 출력할 소리신호의 정보를 해쉬를 이용하여 랜덤하게 결정합니다.
 
 input: key-> 해시 암호화에 사용될 키이므로 사용자가 계속 변경하며 지정해주면 됩니다.
 output: result(list)
 result[0]: 1명의 소리를 구성할 주파수의 개수(int)
 result[1]: 위의 소리 개수에 따른 소리크기 비율(합 10)(list)
 result[2]: 각 소리의 주파수(list)
+
+### generate_sound(key)
+makeSound(key) 에서 만들어진 정보를 바탕으로 실제 소리신호를 생성합니다.
+3~5개의 서로다른 주파수를 다른 비율로 합친 하나의 소리신호가 만들어집니다.
+
+output: result(list)
+result[0]: 1명의 소리를 구성할 주파수의 개수(int)
+result[1]: 위의 소리 개수에 따른 소리크기 비율(합 10)(list)
+result[2]: 각 소리의 주파수(list)
+
+##audio_record.py
+### find_mic_index()
+본인 기기의 장치들의 index를 나열해줍니다. 그 중 마이크 장치의 index를 찾아냅니다.
+
+### record()
+원하는 시간 동안 마이크 장치를 통해 들어오는 음성을 녹음하여 wav파일로 저장합니다.
+output : WAVE_OUTPUT_FILENAME(string)
+WAVE_OUTPUT_FILENAME: 저장된 wav파일의 이름
